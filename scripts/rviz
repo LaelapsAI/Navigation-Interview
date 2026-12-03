@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec rviz2 -d /ws/rviz/ground_seg.rviz --ros-args -p use_sim_time:=true

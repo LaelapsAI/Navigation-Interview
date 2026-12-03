@@ -1,0 +1,24 @@
+# docker compose run --rm ws        a shell with ROS sourced; ./data is mounted at /data, ./ws/src at /ws/src
+# docker compose up foxglove        Foxglove bridge on ws://localhost:8765 (no X11 needed; works on macOS/Windows)
+services:
+  ws: &ws
+    build: .
+    image: ground-seg
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY:-}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - ./data:/data:ro
+      - ./ws/src:/ws/src
+      - ./tools:/ws/tools
+      - ./rviz:/ws/rviz
+      - /tmp/.X11-unix:/tmp/.X11-unix
+  foxglove:
+    <<: *ws
+    tty: false
+    stdin_open: false
+    command: bash -lc "ros2 run foxglove_bridge foxglove_bridge --ros-args -p port:=8765"

@@ -1,0 +1,178 @@
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 20
+    Color: 160; 160; 164
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: lidar (raw, by height)
+    Enabled: true
+    Topic:
+      Value: /platform/points/fused
+      Reliability Policy: Best Effort
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Style: Points
+    Size (m): 0.02
+    Size (Pixels): 2
+    Color Transformer: AxisColor
+    Color: 255; 255; 255
+    Axis: Z
+    Use Fixed Frame: true
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Use rainbow: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: BASELINE ground (green)
+    Enabled: false
+    Topic:
+      Value: /perception/fused/ground_points
+      Reliability Policy: Best Effort
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Style: Points
+    Size (m): 0.04
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 0; 200; 0
+    Axis: Z
+    Use Fixed Frame: true
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Use rainbow: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: BASELINE obstacles (red)
+    Enabled: false
+    Topic:
+      Value: /perception/fused/obstacle_points
+      Reliability Policy: Best Effort
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Style: Points
+    Size (m): 0.05
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 255; 40; 40
+    Axis: Z
+    Use Fixed Frame: true
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Use rainbow: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: candidate ground (cyan)
+    Enabled: true
+    Topic:
+      Value: /candidate/ground_points
+      Reliability Policy: Reliable
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Style: Points
+    Size (m): 0.04
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 0; 220; 220
+    Axis: Z
+    Use Fixed Frame: true
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Use rainbow: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: candidate obstacles (magenta)
+    Enabled: true
+    Topic:
+      Value: /candidate/obstacle_points
+      Reliability Policy: Reliable
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Style: Points
+    Size (m): 0.05
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 255; 0; 255
+    Axis: Z
+    Use Fixed Frame: true
+    Alpha: 1
+    Decay Time: 0
+    Position Transformer: XYZ
+    Use rainbow: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/Map
+    Name: BASELINE local costmap
+    Enabled: false
+    Topic:
+      Value: /local_costmap/costmap
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.6
+    Draw Behind: false
+    Use Timestamp: false
+  - Class: rviz_default_plugins/Map
+    Name: candidate traversability
+    Enabled: true
+    Topic:
+      Value: /candidate/traversability
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.6
+    Draw Behind: false
+    Use Timestamp: false
+  - Class: rviz_default_plugins/Image
+    Name: front camera
+    Enabled: true
+    Topic:
+      Value: /platform/camera/front/image_raw
+      Reliability Policy: Best Effort
+      Depth: 1
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Normalize Range: true
+    Median window: 5
+    Min Value: 0
+    Max Value: 1
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 34
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 10
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.7
+      Yaw: 3.14
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+    Saved: null
+Window Geometry:
+  Height: 900
+  Width: 1500

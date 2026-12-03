@@ -1,0 +1,5 @@
+data/ground_seg_20261202_130740.tar.zst
+.git
+ws/build
+ws/install
+ws/log

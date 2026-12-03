@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Play the bag in a loop. Extra args go to `ros2 bag play` (e.g. -r 0.5, --start-offset 30).
+# /tf_static is latched by the player, so start the consumers first or after, either works.
+exec ros2 bag play "${BAG:-/data/ground_seg_20261202_130740}" --loop --clock "$@"
