@@ -53,6 +53,7 @@ Things worth knowing before you start:
 ## Layout
 
 ```
+TASK.md, README.md          the task and this file (also at /ws/ in the container)
 Dockerfile, compose.yaml    the environment (ROS Humble, rviz2, foxglove, PCL, grid_map, numpy/scipy/open3d/opencv)
 ws/src/candidate/           a ROS node with the plumbing done (TF, topics); `segment()` is yours to write
 tools/bag_reader.py         bag -> numpy, no ROS graph

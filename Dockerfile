@@ -35,6 +35,7 @@ COPY ws/src /ws/src
 COPY tools /ws/tools
 COPY rviz /ws/rviz
 COPY scripts /ws/scripts
+COPY TASK.md README.md /ws/
 RUN . /opt/ros/humble/setup.sh && colcon build --symlink-install \
  && echo 'source /opt/ros/humble/setup.bash; [ -f /ws/install/setup.bash ] && source /ws/install/setup.bash' >> /root/.bashrc \
  && echo 'export PATH=/ws/scripts:$PATH' >> /root/.bashrc

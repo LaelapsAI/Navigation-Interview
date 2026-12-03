@@ -18,6 +18,8 @@ services:
       - ./ws/src:/ws/src
       - ./tools:/ws/tools
       - ./rviz:/ws/rviz
+      - ./TASK.md:/ws/TASK.md:ro
+      - ./README.md:/ws/README.md:ro
       - /tmp/.X11-unix:/tmp/.X11-unix
   foxglove:
     <<: *ws
