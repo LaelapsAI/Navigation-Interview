@@ -2,7 +2,9 @@
 # docker compose up foxglove        Foxglove bridge on ws://localhost:8765 (no X11 needed; works on macOS/Windows)
 services:
   ws: &ws
-    build: .
+    build:
+      context: .
+      target: tools
     image: ground-seg
     network_mode: host
     stdin_open: true

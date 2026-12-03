@@ -1,5 +1,5 @@
 # ROS 2 Humble workspace for the ground-segmentation / traversability exercise.
-#   docker build -t ground-seg .                        tools only; mount the bag (compose does)
+#   docker build -t ground-seg .                          tools only (target `tools`); mount the bag (compose does)
 #   docker build --target with-data -t ground-seg:data .  the bag baked in (needs ./data/ground_seg_20261202_130740)
 FROM ros:humble-ros-base-jammy AS base
 
@@ -44,3 +44,6 @@ CMD ["bash"]
 
 FROM base AS with-data
 COPY data/ground_seg_20261202_130740 /data/ground_seg_20261202_130740
+
+# Last stage = what a plain `docker build` produces: no data.
+FROM base AS tools
